@@ -1,0 +1,46 @@
+; ===============================================
+; DRAGONOS DRIVER STATUS LIBRARY
+; ===============================================
+
+%IFNDEF __DRIVERS_LIB__
+%DEFINE __DRIVERS_LIB__
+
+DriverTitle         db "drivers", 0
+DriverKeyboard      db "keyboard: BIOS int 16h ready", 0
+DriverDisk          db "disk: BIOS int 13h ready", 0
+DriverMouse         db "mouse: planned PS/2", 0
+DriverNetwork       db "network: planned RTL8139/NE2000", 0
+
+Drivers.ShowStatus:
+    mov bl, 15
+    mov dh, 5
+    mov dl, 28
+    mov si, DriverTitle
+    call PrintAt
+    mov bl, 10
+    mov dh, 6
+    mov dl, 28
+    mov si, DriverKeyboard
+    call PrintAt
+    mov dh, 7
+    mov dl, 28
+    mov si, DriverDisk
+    call PrintAt
+    mov bl, 14
+    mov dh, 8
+    mov dl, 28
+    mov si, DriverMouse
+    call PrintAt
+    mov bl, 12
+    mov dh, 9
+    mov dl, 28
+    mov si, DriverNetwork
+    call PrintAt
+ret
+
+Keyboard.WaitKey:
+    mov ah, 00h
+    int 16h
+ret
+
+%ENDIF

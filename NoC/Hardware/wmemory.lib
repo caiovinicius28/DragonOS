@@ -1,0 +1,39 @@
+; ===============================================
+; WMEMORY LIBRARY
+; BY CAIO VINICIUS
+; ===============================================
+%IFNDEF __WMEMORY_LIB__
+%DEFINE __WMEMORY_LIB__
+
+; MEMORY WINDOW CONFIGURATIONS
+%DEFINE WindowAddress   0800h:1000h
+%DEFINE Window_Bar            3000h
+%DEFINE Window_Width          3001h
+%DEFINE Window_Height         3003h
+%DEFINE Window_PositionX      3005h
+%DEFINE Window_PositionY      3007h
+%DEFINE Window_BarColor       3009h
+%DEFINE Window_BorderColor    300Ah
+%DEFINE Window_Back_Color     300Bh
+%DEFINE Button_Close          300Ch
+%DEFINE Button_Maximize       300Dh
+%DEFINE Button_Minimize       300Eh
+%DEFINE Window_Border         300Fh
+%DEFINE Window_Border_Rigth   3010h 
+%DEFINE Window_Border_Left    3011h
+%DEFINE Window_Border_Up      3012h
+%DEFINE Window_Border_Down    3013h
+
+%DEFINE Window_Exist          3014h
+%DEFINE Field_Exist           3015h
+%DEFINE Button_Exist          3016h
+
+Back_InitialPosition_Y     dw 0000h
+Back_InitialPosition_X     dw 0000h
+State_WindowBar            dw 0000h
+SavePositionX              dw 0000h
+SavePositionY              dw 0000h
+SaveWidth                  dw 0000h
+SaveHeigth                 dw 0000h
+
+%ENDIF

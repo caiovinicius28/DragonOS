@@ -1,0 +1,46 @@
+; ===============================================
+; DRAGONPKG LIBRARY
+; ===============================================
+
+%IFNDEF __PACKAGE_LIB__
+%DEFINE __PACKAGE_LIB__
+
+DragonPkgTitle      db "dragonpkg 0.1 local repository", 0
+DragonPkgCommand    db "cmd: dragonpkg list | info | install", 0
+DragonPkgBase       db "pkg base-system    installed", 0
+DragonPkgWindow     db "pkg win16-ui       installed", 0
+DragonPkgNetTools   db "pkg net-tools      available", 0
+DragonPkgDriverKit  db "pkg driver-kit     available", 0
+
+DragonPkg.ShowStatus:
+    mov bl, 15
+    mov dh, 16
+    mov dl, 4
+    mov si, DragonPkgTitle
+    call PrintAt
+    mov bl, 14
+    mov dh, 17
+    mov dl, 4
+    mov si, DragonPkgCommand
+    call PrintAt
+    mov bl, 10
+    mov dh, 18
+    mov dl, 4
+    mov si, DragonPkgBase
+    call PrintAt
+    mov dh, 19
+    mov dl, 4
+    mov si, DragonPkgWindow
+    call PrintAt
+    mov bl, 11
+    mov dh, 20
+    mov dl, 4
+    mov si, DragonPkgNetTools
+    call PrintAt
+    mov dh, 21
+    mov dl, 4
+    mov si, DragonPkgDriverKit
+    call PrintAt
+ret
+
+%ENDIF
